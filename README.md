@@ -38,10 +38,14 @@ The Tuesday drop was big and it didn't happen again on Thursday afternoon. The p
 
 I wanted to answer my main question which space is the best bet for a quiet seat. I set the noise limit to 2 and moved the crowding slider from 3 to 4 while watching the bars. With a crowding limit of 3, the CS Office Hours was a good bet on all 6 visits, the CS Lounge on 3, the Daley 4th Floor on 2, the Student Center Lounge on 2, and the Daley 2nd Floor on none. With a limit of 4, the Daley 4th Floor jumped to 6 of 6 and tied the CS Office Hours.
 
-![Good bet counts at crowding 3 and 4](figures/finding3_good_bet.png)
+![Good bet counts at crowding 3](figures/finding3_crowd3.png)
+
+![Good bet counts at crowding 4](figures/finding3_crowd4.png)
 
 The CS Office Hours is the only space that is a good bet no matter where I set the limits. The 4th floor is the quietest place I visited (a 1 for noise every time) but also one of the fullest, with about 145 people on average. It's a great pick only if you can handle a crowd. The Student Center Lounge stayed at 2 of 6 because it was too loud not too full. I can't say if a quiet room would stay quiet with fewer people because the 4th floor was never empty.
 
 ### What my data couldn't answer
 
 I couldn't tell if a posted rule makes a space quieter. The Daley 4th Floor is the only quiet zone, the Daley 2nd Floor is the only collaborative zone, and the other three have no rule. Each rule belongs to just one space, so any difference could come from the rule or from the space itself, like its layout, who studies there, or where it is. To answer it I'd need several spaces with each kind of rule or one space where the rule changed.
+
+# Task 3: Document the Evolution of Your Project
