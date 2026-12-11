@@ -48,4 +48,34 @@ The CS Office Hours is the only space that is a good bet no matter where I set t
 
 I couldn't tell if a posted rule makes a space quieter. The Daley 4th Floor is the only quiet zone, the Daley 2nd Floor is the only collaborative zone, and the other three have no rule. Each rule belongs to just one space, so any difference could come from the rule or from the space itself, like its layout, who studies there, or where it is. To answer it I'd need several spaces with each kind of rule or one space where the rule changed.
 
-# Task 3: Document the Evolution of Your Project
+## Task 3: Document the Evolution of Your Project
+
+### Questions and data
+
+I started with four questions about study spaces on campus. How crowded does each space get during the day? Do the spaces follow their posted noise rules? How does head count compare with how full a space feels? Does the mix of groups and solo people go with noise? When I looked at the real data in Assignment 2, two of them had to change. Each posted rule belongs to only one space, so I could describe the pattern but never say the rule caused it. I also never counted seats, so I switched to head count for the crowding question. I added a fifth question that became the center of the project: which space is the best bet for a quiet seat?
+
+The data changed too. My first spreadsheet had mixed up labels, typos, an empty column, and times like 1:05 that could mean morning or afternoon. I wrote code/clean_data.py so anyone can rebuild the cleaned file from my original, and it adds a "round" column that groups visits I made around the same time. The details are in [assignment2.md](assignment2.md).
+
+### How the visualization changed
+
+My Assignment 1 sketches were mostly averages and colored boxes. ![Assignment 1 sketch](Sketch1.PNG) In Assignment 2, I built four different charts and dropped the ones that didn't answer a question. I kept the best bet bar chart, but it used a cutoff I had picked myself. I also wrote down some things I wanted but didn't build yet, sliders for the limits, hover details with my notes, and linked views.
+
+In Assignment 3 I built the sliders and tested them against a static version. For this final version I built the rest of my list. The dot chart, the good bet bars, the time chart, and a table of my notes are now connected, so selecting dots in one place updates the others. The within space switch is new. Here's how the best bet chart changed:
+
+<img width="1512" height="982" alt="Screenshot 2026-10-25 at 11 57 18 PM" src="https://github.com/user-attachments/assets/39482a6f-4549-4745-96cf-a4080dc8b76c" />
+
+![Assignment 3 interactive version](figures/study_interactive.png)
+
+![Final interface](figures/final_app.png)
+
+### What the evaluation taught me
+
+In my Assignment 3 study 12 people answered questions with a static grid and with the sliders. Accuracy was the same for both (71%), but people were faster with the sliders (37 seconds against 42) and said they were easier. I also made a mistake. Everyone used the static version first, so I can't tell how much of that speedup was just practice. The hardest question was comparing two limit settings, and only 58% got it right in both versions. That's why the final version prints the count on every bar and shades the good bet box on the dot chart.
+
+### What the data showed me
+
+My data changed what I believed twice. In Assignment 2 noise and group mix looked like my strongest link (0.81). The final interface showed that a lot of that came from the spaces being different from each other. Inside a single space, crowding was what went with noise (0.63). I also thought the Daley 4th Floor was a bad choice, since it was a good bet on only 2 of 6 visits. When I moved the crowding slider from 3 to 4, that jumped to 6 of 6, so the answer depends on how much of a crowd someone can handle. The question I couldn't settle is whether a posted rule makes a space quieter because each rule belongs to just one space.
+
+## Task 4: Development Process and Individual Contributions
+
+
