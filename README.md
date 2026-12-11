@@ -78,4 +78,42 @@ My data changed what I believed twice. In Assignment 2 noise and group mix looke
 
 ## Task 4: Development Process and Individual Contributions
 
+### Challenge 1: My selection kept disappearing
+
+When I first built the dot chart, I could drag a box around some dots and the box showed up, but nothing else changed. The bars, the time chart, and the table acted like nothing was selected. This was the main thing the app had to do, and there was no error message to tell me what was wrong. I added a print line to see what the chart sent back to Streamlit. The selection arrived once and then came back empty on the next rerun:
+
+```
+EV {'points': [{'curve_number': 1, 'point_index': 0, ...}, ...]}
+EV {'points': [], 'point_indices': [], 'box': [], 'lasso': []}
+```
+
+The cause was my own code. I was fading the unselected dots on the same chart, and every time the chart changed, Streamlit treated it as a new chart and threw the selection away. I tried saving the selection in st.session_state and rerunning but that just made it loop. What fixed it was never changing the dot chart because of its own selection. The dots now have a fixed opacity, and the other charts do the fading:
+
+```python
+marker=dict(color=COLORS[space], opacity=0.9, ...)
+selected = selected_ids(event, point_lookup)
+```
+
+The cost is that you can only select on the dot chart. I wanted to brush the time chart too but gave that up so the selection would stay put. What I learned is that a chart in Streamlit can't change itself based on what you select in it, or the selection is gone.
+
+### Challenge 2: Turning clicked dots back into visits
+
+Once the selection worked I still had to know which visits were picked. Streamlit doesn't give back a visit ID. It gives a curve number and a point number, and each space is its own curve, so "curve 1, point 0" meant nothing to the bars or the table. I couldn't put the ID in customdata, since I was already using that for the hover text. So I built a lookup while drawing each space:
+
+```python
+for k, obs_id in enumerate(rows["obs_id"]):
+    point_lookup[(n, k)] = obs_id
+```
+
+The jitter caused a second problem. I move dots a tiny bit so overlapping ones don't hide each other. Streamlit reruns the whole script on every click, and random jitter would move the dots each time and the selection wouldn't match what I could see. I fixed it by seeding the jitter with each visit's ID, a visit always lands in the same spot:
+
+```python
+data["jitter_x"] = [np.random.RandomState(i).uniform(-0.12, 0.12) for i in data["obs_id"]]
+```
+
+This still depends on the spaces being drawn in the same order, if I added a sixth space I'd have to check the lookup again. I learned to figure out how to get from "what the user clicked" back to "which row of my data" before building the chart not after.
+
+### My contributions
+
+I worked alone I collected the 30 observations, wrote the cleaning script, explored the data, ran the user study with 12 people, analyzed it, built the final interface, and wrote the reports. My commits are at [github.com/alancova2/cs424-assignment1/commits/main](https://github.com/alancova2/cs424-assignment1/commits/main).
 
